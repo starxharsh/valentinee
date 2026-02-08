@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Love Messages For Aishwarya 💌</title>
+    <link rel="stylesheet" href="letter.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Background particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <a href="index.html" class="back-btn" title="Back to Main">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="letter-container">
+        <div class="envelope-top">
+            <div class="heart-seal">💌</div>
+        </div>
+
+        <div class="letter-card">
+            <h1>Messages For You</h1>
+            <p class="page-hint">Tap a message to play its song 🎵</p>
+
+            <!-- Messages Container -->
+            <div id="messagesContainer" class="messages-container">
+                <!-- Initial message box -->
+                <div class="message-box" data-index="0">
+                    <div class="message-header">
+                        <span class="message-number">💕 Message 1</span>
+                        <button class="delete-message-btn" title="Remove this message">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <textarea placeholder="Write something sweet..." rows="2"></textarea>
+
+                    <!-- Audio Attachment -->
+                    <div class="audio-attachment">
+                        <input type="file" class="audio-input" accept="audio/*" id="audio-0">
+                        <label for="audio-0" class="audio-label">
+                            <i class="fas fa-music"></i>
+                            <span>Add a song</span>
+                        </label>
+                        <div class="audio-preview hidden">
+                            <span class="audio-name"></span>
+                            <div class="audio-controls">
+                                <button class="play-audio-btn" title="Play/Pause">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="audio-status">Ready</span>
+                            </div>
+                            <audio class="audio-player"></audio>
+                            <button class="remove-audio-btn" title="Remove audio">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add More Button -->
+            <button id="addMessageBtn" class="add-message-btn">
+                <i class="fas fa-plus"></i>
+                <span>Add Another Message</span>
+            </button>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="saveBtn" class="save-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>Save With Love</span>
+                </button>
+            </div>
+
+            <!-- Success Confirmation -->
+            <div id="saveConfirmation" class="save-confirmation hidden">
+                <div class="check-icon">✓</div>
+                <p>Your love messages have been saved! 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="letter.js"></script>
+</body>
+
+</html>

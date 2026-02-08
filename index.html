@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You, AISHWARYA 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Touch Ripple Canvas -->
+    <canvas id="touchCanvas"></canvas>
+    <canvas id="cursorCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Hearts Background -->
+    <div class="background-animation">
+        <div class="floating-heart heart-1">💖</div>
+        <div class="floating-heart heart-2">💕</div>
+        <div class="floating-heart heart-3">💗</div>
+        <div class="floating-heart heart-4">💓</div>
+        <div class="floating-heart heart-5">💞</div>
+        <div class="floating-heart heart-6">❤️</div>
+        <div class="floating-heart heart-7">💘</div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="control-buttons">
+        <a href="letter.html" class="control-btn letter-btn" title="Love Messages">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <button id="changeSongBtn" class="control-btn song-btn" title="Change Song">
+            <i class="fas fa-forward"></i>
+        </button>
+        <button id="muteBtn" class="control-btn mute-btn" title="Toggle Music">
+            <i class="fas fa-volume-xmark" id="muteIcon"></i>
+        </button>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" loop>
+        <source src="assets/sheesha.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="glow-ring"></div>
+        <div class="card">
+            <div class="card-content">
+                <!-- Enhanced Name -->
+                <div class="name-section">
+                    <span class="name-sparkle">✨</span>
+                    <h2 class="name-title">Aishwarya</h2>
+                    <span class="name-sparkle">✨</span>
+                </div>
+
+
+
+                <div class="heart-icon-large">
+                    <span class="heart-beat" id="mainHeart">❤️</span>
+                    <span class="double-tap-hint">Double tap ❤️</span>
+                </div>
+
+                <h1 class="title-glow">Will you be my Soulmate?</h1>
+                <p class="subtitle typewriter">I promise to cherish you forever...</p>
+
+                <!-- Secret Message - Scratch to Reveal -->
+                <div class="scratch-section">
+                    <div class="scratch-label">🎁 Scratch to reveal a secret message</div>
+                    <div class="scratch-card" id="scratchCard">
+                        <div class="scratch-overlay" id="scratchOverlay">
+                            <span>✨ Scratch Me ✨</span>
+                        </div>
+                        <div class="scratch-message">
+                            You are the most beautiful person I've ever met! 💕
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="buttons-container">
+                    <button id="yesBtn" class="btn yes-btn">
+                        <span class="btn-text">Yes!</span>
+                        <span class="btn-icon">💖</span>
+                    </button>
+                    <button id="noBtn" class="btn no-btn">
+                        <span class="btn-text">No</span>
+                        <span class="btn-icon">😢</span>
+                    </button>
+                </div>
+
+                <!-- Why I Love You Section -->
+                <div class="reasons-section">
+                    <button id="showReasonsBtn" class="reasons-toggle">
+                        <i class="fas fa-heart"></i> Why I Love You
+                    </button>
+                    <div id="reasonsContainer" class="reasons-container hidden">
+                        <div class="reason-card">
+                            <span class="reason-emoji">😊</span>
+                            <p>Your beautiful smile lights up my world</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-emoji">💭</span>
+                            <p>You're always in my thoughts</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-emoji">🦋</span>
+                            <p>You give me butterflies every time</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-emoji">🌟</span>
+                            <p>You make every moment special</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-emoji">💕</span>
+                            <p>My heart beats only for you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shake Hint for Mobile -->
+                <div class="shake-hint" id="shakeHint">
+                    📱 Shake your phone for a surprise!
+                </div>
+            </div>
+
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-icon">🥰</div>
+                <h2>Yay! You've made me the happiest!</h2>
+                <p class="success-subtitle">My heart belongs to you, Aishwarya...</p>
+
+                <!-- Countdown to Valentine's -->
+                <div class="countdown-section">
+                    <p class="countdown-label">💝 Counting moments until I see you 💝</p>
+                    <div class="countdown-timer">
+                        <div class="countdown-item">
+                            <span id="countDays">00</span>
+                            <small>Days</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="countHours">00</span>
+                            <small>Hours</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="countMins">00</span>
+                            <small>Mins</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="countSecs">00</span>
+                            <small>Secs</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sparkle-container">
+                    <span class="sparkle">✨</span>
+                    <span class="sparkle">✨</span>
+                    <span class="sparkle">✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button - Send Love -->
+    <button id="sendLoveFab" class="fab-button" title="Send Flying Roses">
+        <i class="fas fa-heart"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

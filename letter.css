@@ -1,0 +1,612 @@
+/* ===== CSS VARIABLES (Consistent with main page) ===== */
+:root {
+    --primary: #ff2d55;
+    --primary-light: #ff6b8a;
+    --primary-dark: #c9184a;
+    --secondary: #ff8fa3;
+    --accent: #ffb3c1;
+    --background-start: #1a0a10;
+    --background-mid: #2d0a1f;
+    --background-end: #0d0510;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-primary: #ffffff;
+    --text-secondary: #ffccd5;
+    --glow-color: rgba(255, 45, 85, 0.6);
+    --glow-subtle: rgba(255, 45, 85, 0.3);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Custom cursor */
+body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E💕%3C/text%3E%3C/svg%3E") 12 12, auto;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    background: linear-gradient(135deg, var(--background-start), var(--background-mid), var(--background-end));
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    padding: 2rem 1rem;
+    padding-top: 4rem;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== PARTICLE CANVAS ===== */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.back-btn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.back-btn:hover,
+.back-btn:active {
+    background: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--glow-color);
+}
+
+/* ===== LETTER CONTAINER ===== */
+.letter-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 500px;
+}
+
+.envelope-top {
+    text-align: center;
+    margin-bottom: -20px;
+    position: relative;
+    z-index: 5;
+}
+
+.heart-seal {
+    display: inline-block;
+    font-size: 3.5rem;
+    animation: sealPulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--primary));
+}
+
+@keyframes sealPulse {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(-5deg);
+    }
+
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+/* ===== LETTER CARD ===== */
+.letter-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 2rem 1.5rem;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: cardSlide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-card h1 {
+    font-family: 'Great Vibes', cursive;
+    color: var(--text-primary);
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 20px var(--glow-color);
+}
+
+.page-hint {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+}
+
+/* ===== MESSAGES CONTAINER ===== */
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom scrollbar */
+.messages-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+/* ===== MESSAGE BOX ===== */
+.message-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 0.8rem;
+    animation: messageSlide 0.3s ease-out;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.message-box:hover {
+    border-color: var(--primary);
+    background: rgba(255, 45, 85, 0.05);
+}
+
+.message-box.active {
+    border-color: var(--primary);
+    background: rgba(255, 45, 85, 0.1);
+    box-shadow: 0 0 20px var(--glow-subtle);
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.message-number {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.delete-message-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 100, 100, 0.15);
+    color: #ff6b6b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.delete-message-btn:hover,
+.delete-message-btn:active {
+    background: rgba(255, 100, 100, 0.3);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.message-box textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    resize: none;
+    transition: all 0.3s;
+    min-height: 50px;
+}
+
+.message-box textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--glow-subtle);
+}
+
+.message-box textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-style: italic;
+}
+
+/* ===== AUDIO ATTACHMENT ===== */
+.audio-attachment {
+    margin-top: 0.6rem;
+}
+
+.audio-input {
+    display: none;
+}
+
+.audio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px dashed var(--glass-border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.audio-label:hover,
+.audio-label:active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(255, 45, 85, 0.05);
+}
+
+.audio-label i {
+    font-size: 0.8rem;
+}
+
+/* Audio Preview */
+.audio-preview {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.audio-preview.hidden {
+    display: none;
+}
+
+.audio-name {
+    display: block;
+    color: var(--accent);
+    font-size: 0.75rem;
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.audio-name i {
+    margin-right: 0.3rem;
+}
+
+/* Audio Controls */
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.play-audio-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    box-shadow: 0 2px 10px var(--glow-subtle);
+}
+
+.play-audio-btn:hover,
+.play-audio-btn:active {
+    transform: scale(1.1);
+    box-shadow: 0 4px 20px var(--glow-color);
+}
+
+.play-audio-btn.playing {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--glow-color);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(255, 45, 85, 0);
+    }
+}
+
+.audio-status {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+.audio-player {
+    display: none;
+    /* Hidden, controlled via JS */
+}
+
+.remove-audio-btn {
+    display: block;
+    margin: 0.3rem auto 0;
+    padding: 0.3rem 0.8rem;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 100, 100, 0.15);
+    color: #ff6b6b;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-audio-btn:hover,
+.remove-audio-btn:active {
+    background: rgba(255, 100, 100, 0.3);
+}
+
+/* ===== ADD MESSAGE BUTTON ===== */
+.add-message-btn {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px dashed var(--glass-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.add-message-btn:hover,
+.add-message-btn:active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(255, 45, 85, 0.05);
+}
+
+.add-message-btn i {
+    font-size: 0.8rem;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-buttons {
+    text-align: center;
+}
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px var(--glow-subtle);
+}
+
+.save-btn:hover,
+.save-btn:active {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 35px var(--glow-color);
+}
+
+.save-btn i {
+    animation: heartPulse 1s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ===== SAVE CONFIRMATION ===== */
+.save-confirmation {
+    text-align: center;
+    padding: 1.5rem;
+    animation: confirmPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.save-confirmation.hidden {
+    display: none;
+}
+
+.check-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 0 30px rgba(74, 222, 128, 0.5);
+}
+
+@keyframes confirmPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.save-confirmation p {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+/* ===== UTILITY ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+        padding-top: 5rem;
+    }
+
+    .letter-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .letter-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .save-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-container {
+        top: 15px;
+        left: 15px;
+    }
+
+    .back-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .messages-container {
+        max-height: 300px;
+    }
+
+    .play-audio-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 380px) {
+    .letter-card {
+        padding: 1.2rem 0.8rem;
+    }
+
+    .letter-card h1 {
+        font-size: 1.6rem;
+    }
+}
